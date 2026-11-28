@@ -1,0 +1,17 @@
+{
+  "name": "빈집 숨바꼭질",
+  "short_name": "빈집",
+  "description": "집들이 날 밤, 술래를 피해 열쇠를 모아 탈출하는 1인칭 숨바꼭질 공포 게임",
+  "lang": "ko",
+  "start_url": "./play.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

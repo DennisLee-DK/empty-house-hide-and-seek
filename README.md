@@ -3,7 +3,10 @@
 집들이 날 밤, 정전된 집에서 술래를 피해 열쇠를 모아 탈출하는 1인칭 숨바꼭질 공포 게임 프로토타입입니다.
 설치 없이 브라우저에서 바로 플레이할 수 있고, PC와 모바일(가로 화면)을 모두 지원합니다.
 
-▶ **플레이: https://dennislee-dk.github.io/empty-house-hide-and-seek/**
+▶ **사이트: https://dennislee-dk.github.io/empty-house-hide-and-seek/** (QR 코드로 휴대폰 접속)
+▶ **바로 플레이: https://dennislee-dk.github.io/empty-house-hide-and-seek/play.html**
+
+홈 화면에 추가하면 앱처럼 전체 화면으로 실행되고, 한 번 접속한 뒤에는 오프라인에서도 플레이할 수 있습니다(PWA).
 
 ## 스테이지
 | 스테이지 | 집 | 특징 |
@@ -30,8 +33,27 @@
 - 오르골 BGM: 숫자 세기 / 평상시 / 술래 근접 / 추격 / 숨는 중에 따라 음악이 변주됨
 - 난이도 3단계(쉬움·보통·어려움), 매 판 열쇠 위치 무작위, 난이도별 최고 기록 저장
 
+## 사이트 구조 (정적 사이트, 빌드 과정 없음)
+```
+index.html            랜딩 페이지 (플레이 버튼, QR 코드, 조작법)
+play.html             게임 화면
+css/site.css          랜딩 페이지 스타일
+css/game.css          게임 UI·모바일 터치 UI 스타일
+js/game.js            게임 전체 (레이캐스팅 렌더러, 술래 AI, 오르골 BGM, 스테이지)
+manifest.webmanifest  홈 화면 추가(PWA) 설정
+sw.js                 오프라인 캐시 (온라인일 땐 항상 최신 파일 사용)
+icon.svg, icon-*.png  앱 아이콘
+```
+
 ## 로컬 실행
-`index.html` 파일 하나로 동작합니다. 더블클릭해서 Chrome/Edge로 열면 됩니다.
+서비스 워커와 분리된 JS 때문에 파일을 더블클릭하는 대신 간단한 로컬 서버로 여세요.
+```
+python -m http.server 8765
+```
+그다음 브라우저에서 http://localhost:8765 접속.
+
+## 배포
+`main` 브랜치에 push하면 GitHub Pages가 1분 안에 자동으로 다시 배포합니다.
 
 ---
 서강대학교 디지털콘텐츠캡스톤디자인프로젝트 프로토타입
